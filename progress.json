@@ -14,9 +14,17 @@
         {
           "role": "assistant",
           "content": "We will break **Probability & Bayes' Theorem** into 5 subskills:\n1. Sample Spaces & Basic Probability\n2. Conditional Probability & Independence\n3. Law of Total Probability\n4. Bayes' Theorem & Posterior Updating\n5. Base Rate Fallacy & Calibration\n\nBefore any instruction, I will ask a short diagnostic sequence (one question at a time, from easy to hard) to gauge your baseline.\n\n**Diagnostic Question 1:**\nSuppose you roll two fair, six-sided dice. What is the probability that the sum of the two dice is 7, and how did you arrive at that number?"
+        },
+        {
+          "role": "user",
+          "content": "no. of observations with sum 7 is 6 (1+6, 6+1, 2+5, 5+2, 3+4, 4+3) and the total number of observations are 36 so 6/36 i.e. 1/6 or 16.67%"
+        },
+        {
+          "role": "assistant",
+          "content": "**Diagnostic Question 2:**\nUsing the same two fair, six-sided dice: given that the sum of the two dice is 7, what is the probability that the first die rolled a 4, and are the events \"first die is 4\" and \"sum is 7\" independent?"
         }
       ],
-      "updated_at": "2026-12-22T14:08:22.846013+00:00"
+      "updated_at": "2026-12-22T14:12:52.457925+00:00"
     }
   }
 }
