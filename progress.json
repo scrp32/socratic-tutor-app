@@ -2,10 +2,21 @@
   "active_topic": "Probability & Bayes' Theorem",
   "sessions": {
     "Probability & Bayes' Theorem": {
-      "subskills": {},
+      "subskills": {
+        "Sample Spaces & Basic Probability": 0,
+        "Conditional Probability & Independence": 0,
+        "Law of Total Probability": 0,
+        "Bayes' Theorem & Posterior Updating": 0,
+        "Base Rate Fallacy & Calibration": 0
+      },
       "phase": "diagnostic",
-      "messages": [],
-      "updated_at": "2026-12-22T14:08:14.092164+00:00"
+      "messages": [
+        {
+          "role": "assistant",
+          "content": "We will break **Probability & Bayes' Theorem** into 5 subskills:\n1. Sample Spaces & Basic Probability\n2. Conditional Probability & Independence\n3. Law of Total Probability\n4. Bayes' Theorem & Posterior Updating\n5. Base Rate Fallacy & Calibration\n\nBefore any instruction, I will ask a short diagnostic sequence (one question at a time, from easy to hard) to gauge your baseline.\n\n**Diagnostic Question 1:**\nSuppose you roll two fair, six-sided dice. What is the probability that the sum of the two dice is 7, and how did you arrive at that number?"
+        }
+      ],
+      "updated_at": "2026-12-22T14:08:22.846013+00:00"
     }
   }
 }
