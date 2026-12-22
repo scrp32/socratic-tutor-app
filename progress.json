@@ -1,4 +1,11 @@
 {
-  "active_topic": null,
-  "sessions": {}
+  "active_topic": "Probability & Bayes' Theorem",
+  "sessions": {
+    "Probability & Bayes' Theorem": {
+      "subskills": {},
+      "phase": "diagnostic",
+      "messages": [],
+      "updated_at": "2026-12-22T14:08:14.092164+00:00"
+    }
+  }
 }
