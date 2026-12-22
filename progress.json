@@ -3,10 +3,10 @@
   "sessions": {
     "Probability & Bayes' Theorem": {
       "subskills": {
-        "Sample Spaces & Basic Probability": 0,
+        "Sample Spaces & Basic Probability": 1,
         "Conditional Probability & Independence": 0,
-        "Law of Total Probability": 0,
-        "Bayes' Theorem & Posterior Updating": 0,
+        "Law of Total Probability": 1,
+        "Bayes' Theorem & Posterior Updating": 1,
         "Base Rate Fallacy & Calibration": 0
       },
       "phase": "diagnostic",
@@ -42,9 +42,17 @@
         {
           "role": "assistant",
           "content": "\n"
+        },
+        {
+          "role": "user",
+          "content": "(.3/.05)/(.7*.02)+(.3*.05) = 51.72%"
+        },
+        {
+          "role": "assistant",
+          "content": "**Diagnostic Question 4:**\nA rare disease affects 1 in 1,000 people. A screening test for it correctly identifies 99% of people who have the disease, and has a 5% false positive rate for people who do not. If a randomly chosen person tests positive, is the probability that they actually have the disease closer to 2%, 50%, or 95%\u2014and why?"
         }
       ],
-      "updated_at": "2026-12-22T14:20:11.086283+00:00",
+      "updated_at": "2026-12-22T14:24:43.994864+00:00",
       "model": "gemini-4-hydrogen"
     }
   }
