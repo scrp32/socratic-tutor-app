@@ -59,8 +59,8 @@ MODEL_CANDIDATES = list(
         m.strip()
         for m in [
             get_secret("GEMINI_MODEL", ""),
+            "gemini-3.8-flash",
             "gemini-2.5-flash",
-            "gemini-2.5-pro",
         ]
         if m and m.strip()
     )
@@ -146,8 +146,7 @@ def call_gemini(api_key, topic, history):
         temperature=0.4,
     )
 
-    last_err = None
-    last_model = None
+    errors = []
     for model_name in MODEL_CANDIDATES:
         for attempt in range(2):
             try:
@@ -158,10 +157,13 @@ def call_gemini(api_key, topic, history):
                 )
                 return response.text, model_name
             except Exception as e:
-                last_err = e
-                last_model = model_name
+                err_msg = f"{model_name}: {e}"
+                errors.append(err_msg)
+                # Don't waste backoff retries on 404 model-not-found errors
+                if "404" in str(e) or "NOT_FOUND" in str(e):
+                    break
                 time.sleep(1.5 * (attempt + 1))
-    raise RuntimeError(f"All models failed (last={last_model}): {last_err}") from last_err
+    raise RuntimeError("All models failed -> " + " | ".join(errors))
 
 # ---------------- App State ----------------
 if "progress" not in st.session_state:
