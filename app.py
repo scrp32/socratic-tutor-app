@@ -1,6 +1,7 @@
 import base64
 import json
 import os
+import time
 from datetime import datetime, timezone
 import requests
 import streamlit as st
@@ -41,7 +42,7 @@ JSON_STATE_END
 Levels must be integers 0 to 5. Keep subskill names consistent throughout the session.
 """
 
-# ---------------- GitHub Persistence Layer ----------------
+# ---------------- Config & Secrets ----------------
 def get_secret(key, default=""):
     try:
         return st.secrets.get(key, os.getenv(key, default))
@@ -52,8 +53,20 @@ GITHUB_TOKEN = get_secret("GITHUB_TOKEN")
 GITHUB_REPO = get_secret("GITHUB_REPO")  # format: "owner/repo"
 PROGRESS_PATH = "progress.json"
 GEMINI_API_KEY = get_secret("GEMINI_API_KEY")
-MODEL_ID = get_secret("GEMINI_MODEL", "gemini-4-hydrogen")
 
+MODEL_CANDIDATES = list(
+    dict.fromkeys(
+        m.strip()
+        for m in [
+            get_secret("GEMINI_MODEL", ""),
+            "gemini-2.5-flash",
+            "gemini-2.5-pro",
+        ]
+        if m and m.strip()
+    )
+)
+
+# ---------------- GitHub Persistence Layer ----------------
 def load_progress():
     """Load progress.json from GitHub API if configured, else local disk."""
     if GITHUB_TOKEN and GITHUB_REPO:
@@ -98,8 +111,7 @@ def save_progress(progress_data, sha=None):
             r = requests.put(url, headers=headers, json=payload, timeout=10)
             if r.status_code in (200, 201):
                 return r.json()["content"]["sha"], True
-            else:
-                st.sidebar.error(f"GitHub save failed ({r.status_code}): {r.text[:120]}")
+            st.sidebar.error(f"GitHub save failed ({r.status_code}): {r.text[:120]}")
         except Exception as e:
             st.sidebar.error(f"GitHub save error: {e}")
     return sha, False
@@ -122,20 +134,34 @@ def render_ascii_bar(level, max_level=5, width=10):
 
 def call_gemini(api_key, topic, history):
     client = genai.Client(api_key=api_key)
-    contents = []
-    for msg in history:
-        role = "user" if msg["role"] == "user" else "model"
-        contents.append(types.Content(role=role, parts=[types.Part.from_text(text=msg["content"])]))
-
-    response = client.models.generate_content(
-        model=MODEL_ID,
-        contents=contents,
-        config=types.GenerateContentConfig(
-            system_instruction=f"{SYSTEM_PROMPT}\n\nCurrent topic: {topic}",
-            temperature=0.4,
-        ),
+    contents = [
+        types.Content(
+            role="user" if msg["role"] == "user" else "model",
+            parts=[types.Part.from_text(text=msg["content"])],
+        )
+        for msg in history
+    ]
+    config = types.GenerateContentConfig(
+        system_instruction=f"{SYSTEM_PROMPT}\n\nCurrent topic: {topic}",
+        temperature=0.4,
     )
-    return response.text
+
+    last_err = None
+    last_model = None
+    for model_name in MODEL_CANDIDATES:
+        for attempt in range(2):
+            try:
+                response = client.models.generate_content(
+                    model=model_name,
+                    contents=contents,
+                    config=config,
+                )
+                return response.text, model_name
+            except Exception as e:
+                last_err = e
+                last_model = model_name
+                time.sleep(1.5 * (attempt + 1))
+    raise RuntimeError(f"All models failed (last={last_model}): {last_err}") from last_err
 
 # ---------------- App State ----------------
 if "progress" not in st.session_state:
@@ -160,11 +186,15 @@ with st.sidebar:
         else "🟡 Local-only mode (add GITHUB_TOKEN & GITHUB_REPO to secrets)"
     )
     st.caption(sync_status)
+    st.caption(f"Models: `{' → '.join(MODEL_CANDIDATES)}`")
     st.divider()
 
     st.subheader("Start or Switch Topic")
-    new_topic = st.text_input("New topic", placeholder="e.g., Probability & Bayes' Theorem")
-    if st.button("Start New Session", use_container_width=True) and new_topic.strip():
+    with st.form("topic_form", clear_on_submit=False):
+        new_topic = st.text_input("New topic", placeholder="e.g., Probability & Bayes' Theorem")
+        submitted = st.form_submit_button("Start New Session", use_container_width=True)
+
+    if submitted and new_topic.strip():
         topic_name = new_topic.strip()
         if topic_name not in sessions:
             sessions[topic_name] = {
@@ -258,10 +288,18 @@ if len(session["messages"]) == 0 and GEMINI_API_KEY:
                     "content": f"Tutor me on {active_topic}. Start the session with your diagnostic.",
                 }
             ]
-            raw_reply = call_gemini(GEMINI_API_KEY, active_topic, kickoff)
+            try:
+                raw_reply, used_model = call_gemini(GEMINI_API_KEY, active_topic, kickoff)
+            except Exception as e:
+                st.error(
+                    f"Gemini is temporarily unavailable ({e}). "
+                    "Check GEMINI_MODEL in Secrets or retry in a moment."
+                )
+                st.stop()
             visible_reply, parsed_state = parse_and_strip_state(raw_reply)
             st.markdown(visible_reply)
             session["messages"].append({"role": "assistant", "content": visible_reply})
+            session["model"] = used_model
             if parsed_state:
                 session["subskills"] = parsed_state.get("subskills", session["subskills"])
                 session["phase"] = parsed_state.get("phase", session["phase"])
@@ -282,11 +320,20 @@ if user_input:
 
     with st.chat_message("assistant"):
         with st.spinner("Evaluating..."):
-            raw_reply = call_gemini(GEMINI_API_KEY, active_topic, session["messages"])
+            try:
+                raw_reply, used_model = call_gemini(GEMINI_API_KEY, active_topic, session["messages"])
+            except Exception as e:
+                session["messages"].pop()
+                st.error(
+                    f"Gemini is temporarily unavailable ({e}). "
+                    "Your last message was not saved; try again shortly."
+                )
+                st.stop()
             visible_reply, parsed_state = parse_and_strip_state(raw_reply)
             st.markdown(visible_reply)
 
     session["messages"].append({"role": "assistant", "content": visible_reply})
+    session["model"] = used_model
     if parsed_state:
         if parsed_state.get("subskills"):
             session["subskills"] = parsed_state["subskills"]
