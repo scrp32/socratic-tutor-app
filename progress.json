@@ -3,11 +3,11 @@
   "sessions": {
     "Probability & Bayes' Theorem": {
       "subskills": {
-        "Sample Spaces & Basic Probability": 2,
+        "Sample Spaces & Basic Probability": 1,
         "Conditional Probability & Independence": 1,
         "Law of Total Probability": 1,
-        "Bayes' Theorem & Posterior Updating": 1,
-        "Base Rate Fallacy & Calibration": 2
+        "Bayes' Theorem & Posterior Updating": 0,
+        "Base Rate Fallacy & Calibration": 1
       },
       "phase": "teaching",
       "messages": [
@@ -74,9 +74,17 @@
         {
           "role": "assistant",
           "content": "So knowing the sum is 12 changes the probability that the first die is 4, while knowing the sum is 7 does not. Based on the formal definition of independence for two *events* $A$ and $B$, are the specific events \"first die is 4\" and \"sum is 7\" independent or dependent\u2014and why?"
+        },
+        {
+          "role": "user",
+          "content": "dependent because sum of 7 reduces the observations from 36 to 6"
+        },
+        {
+          "role": "assistant",
+          "content": "Suppose you flip a fair coin twice: knowing the first flip is Heads reduces the possible outcomes from 4 to 2, so by your reasoning, does that make the second flip being Heads dependent on the first?"
         }
       ],
-      "updated_at": "2026-12-22T14:36:55.496673+00:00",
+      "updated_at": "2026-12-22T14:39:11.657815+00:00",
       "model": "gemini-4-hydrogen"
     }
   }
