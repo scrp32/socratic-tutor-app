@@ -4,10 +4,10 @@
     "Probability & Bayes' Theorem": {
       "subskills": {
         "Sample Spaces & Basic Probability": 2,
-        "Conditional Probability & Independence": 0,
-        "Law of Total Probability": 1,
+        "Conditional Probability & Independence": 1,
+        "Law of Total Probability": 2,
         "Bayes' Theorem & Posterior Updating": 1,
-        "Base Rate Fallacy & Calibration": 2
+        "Base Rate Fallacy & Calibration": 1
       },
       "phase": "teaching",
       "messages": [
@@ -98,10 +98,18 @@
         {
           "role": "assistant",
           "content": "By mathematical definition, two events $A$ and $B$ are independent if and only if $P(A \\cap B) = P(A)P(B)$, or equivalently, $P(A \\mid B) = P(A)$. \n\nGiven that $P(\\text{first die is 4}) = \\frac{1}{6}$ and $P(\\text{first die is 4} \\mid \\text{sum is 7}) = \\frac{1}{6}$, does this condition hold for these two events?"
+        },
+        {
+          "role": "user",
+          "content": "yes"
+        },
+        {
+          "role": "assistant",
+          "content": "Good. Now let's test that definition in a new scenario: suppose you draw one card at random from a standard 52-card deck. Let $A$ be the event that the card is a Heart, and $B$ be the event that the card is a Queen. Are $A$ and $B$ independent, and how do you prove it?"
         }
       ],
-      "updated_at": "2026-12-23T11:37:06.013949+00:00",
-      "model": "gemini-3.8-flash"
+      "updated_at": "2026-12-23T11:44:46.064860+00:00",
+      "model": "gemini-4-hydrogen"
     }
   }
 }
