@@ -7,7 +7,7 @@
         "Conditional Probability & Independence": 1,
         "Law of Total Probability": 2,
         "Bayes' Theorem & Posterior Updating": 1,
-        "Base Rate Fallacy & Calibration": 1
+        "Base Rate Fallacy & Calibration": 2
       },
       "phase": "teaching",
       "messages": [
@@ -106,9 +106,17 @@
         {
           "role": "assistant",
           "content": "Good. Now let's test that definition in a new scenario: suppose you draw one card at random from a standard 52-card deck. Let $A$ be the event that the card is a Heart, and $B$ be the event that the card is a Queen. Are $A$ and $B$ independent, and how do you prove it?"
+        },
+        {
+          "role": "user",
+          "content": "probability of getting a heart = 13/52. probability of getting a queen 4/52. to prove independence p(a|b) = p(a) we need to show the probability of getting a heart given it is a queen should be the probability of getting a queen. so the probability of getting a heart given it is a queen is (1/4)*(4/52) = 1/52 which is not equal to getting a heart (13/52) so the events are not independent."
+        },
+        {
+          "role": "assistant",
+          "content": "Look closely at the $1/52$ you calculated: if you *already know* the card is a Queen, how many possible cards remain in your sample space, and what fraction of those cards are Hearts?"
         }
       ],
-      "updated_at": "2026-12-23T11:44:46.064860+00:00",
+      "updated_at": "2026-12-23T11:58:25.814184+00:00",
       "model": "gemini-4-hydrogen"
     }
   }
