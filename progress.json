@@ -3,11 +3,11 @@
   "sessions": {
     "Probability & Bayes' Theorem": {
       "subskills": {
-        "Sample Spaces & Basic Probability": 2,
-        "Conditional Probability & Independence": 1,
-        "Law of Total Probability": 2,
-        "Bayes' Theorem & Posterior Updating": 1,
-        "Base Rate Fallacy & Calibration": 2
+        "Sample Spaces & Basic Probability": 1,
+        "Conditional Probability & Independence": 0,
+        "Law of Total Probability": 0,
+        "Bayes' Theorem & Posterior Updating": 0,
+        "Base Rate Fallacy & Calibration": 0
       },
       "phase": "teaching",
       "messages": [
@@ -122,10 +122,18 @@
         {
           "role": "assistant",
           "content": "Now compare $P(\\text{Heart} \\mid \\text{Queen}) = \\frac{1}{4}$ to $P(\\text{Heart}) = \\frac{13}{52}$: are the events \"Heart\" and \"Queen\" independent or dependent?"
+        },
+        {
+          "role": "user",
+          "content": "dependent"
+        },
+        {
+          "role": "assistant",
+          "content": "What does the fraction $\\frac{13}{52}$ simplify to in lowest terms?"
         }
       ],
-      "updated_at": "2026-12-23T12:00:21.417491+00:00",
-      "model": "gemini-4-hydrogen"
+      "updated_at": "2026-12-23T12:09:07.213338+00:00",
+      "model": "gemini-3.8-flash"
     }
   }
 }
