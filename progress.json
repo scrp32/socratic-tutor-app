@@ -114,9 +114,17 @@
         {
           "role": "assistant",
           "content": "Look closely at the $1/52$ you calculated: if you *already know* the card is a Queen, how many possible cards remain in your sample space, and what fraction of those cards are Hearts?"
+        },
+        {
+          "role": "user",
+          "content": "1/4"
+        },
+        {
+          "role": "assistant",
+          "content": "Now compare $P(\\text{Heart} \\mid \\text{Queen}) = \\frac{1}{4}$ to $P(\\text{Heart}) = \\frac{13}{52}$: are the events \"Heart\" and \"Queen\" independent or dependent?"
         }
       ],
-      "updated_at": "2026-12-23T11:58:25.814184+00:00",
+      "updated_at": "2026-12-23T12:00:21.417491+00:00",
       "model": "gemini-4-hydrogen"
     }
   }
