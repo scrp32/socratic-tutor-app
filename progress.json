@@ -3,11 +3,11 @@
   "sessions": {
     "Probability & Bayes' Theorem": {
       "subskills": {
-        "Sample Spaces & Basic Probability": 1,
-        "Conditional Probability & Independence": 0,
-        "Law of Total Probability": 0,
-        "Bayes' Theorem & Posterior Updating": 0,
-        "Base Rate Fallacy & Calibration": 0
+        "Sample Spaces & Basic Probability": 2,
+        "Conditional Probability & Independence": 1,
+        "Law of Total Probability": 2,
+        "Bayes' Theorem & Posterior Updating": 1,
+        "Base Rate Fallacy & Calibration": 1
       },
       "phase": "teaching",
       "messages": [
@@ -130,10 +130,18 @@
         {
           "role": "assistant",
           "content": "What does the fraction $\\frac{13}{52}$ simplify to in lowest terms?"
+        },
+        {
+          "role": "user",
+          "content": "It's 1/4. They're independent! "
+        },
+        {
+          "role": "assistant",
+          "content": "Now suppose we remove the Ace of Spades from that 52-card deck, leaving 51 cards. If you draw one card at random from this 51-card deck, are the events \"Heart\" and \"Queen\" still independent\u2014and what are the exact probabilities you compare to prove your answer?"
         }
       ],
-      "updated_at": "2026-12-23T12:09:07.213338+00:00",
-      "model": "gemini-3.8-flash"
+      "updated_at": "2026-12-24T04:33:38.294276+00:00",
+      "model": "gemini-4-hydrogen"
     }
   }
 }
