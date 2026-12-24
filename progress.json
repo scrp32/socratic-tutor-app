@@ -3,9 +3,9 @@
   "sessions": {
     "Probability & Bayes' Theorem": {
       "subskills": {
-        "Sample Spaces & Basic Probability": 2,
+        "Sample Spaces & Basic Probability": 1,
         "Conditional Probability & Independence": 1,
-        "Law of Total Probability": 2,
+        "Law of Total Probability": 1,
         "Bayes' Theorem & Posterior Updating": 1,
         "Base Rate Fallacy & Calibration": 1
       },
@@ -138,9 +138,17 @@
         {
           "role": "assistant",
           "content": "Now suppose we remove the Ace of Spades from that 52-card deck, leaving 51 cards. If you draw one card at random from this 51-card deck, are the events \"Heart\" and \"Queen\" still independent\u2014and what are the exact probabilities you compare to prove your answer?"
+        },
+        {
+          "role": "user",
+          "content": "Now dependent. As 4/51 and 13/51 are not equal."
+        },
+        {
+          "role": "assistant",
+          "content": "In the 52-card deck, $P(\\text{Queen}) = \\frac{4}{52}$ and $P(\\text{Heart}) = \\frac{13}{52}$ were not equal either, yet the events were independent. What are the actual two probabilities you need to compute and compare in the 51-card deck to determine whether \"Heart\" and \"Queen\" are independent?"
         }
       ],
-      "updated_at": "2026-12-24T04:33:38.294276+00:00",
+      "updated_at": "2026-12-24T04:38:31.655600+00:00",
       "model": "gemini-4-hydrogen"
     }
   }
