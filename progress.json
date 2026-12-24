@@ -3,7 +3,7 @@
   "sessions": {
     "Probability & Bayes' Theorem": {
       "subskills": {
-        "Sample Spaces & Basic Probability": 1,
+        "Sample Spaces & Basic Probability": 2,
         "Conditional Probability & Independence": 1,
         "Law of Total Probability": 1,
         "Bayes' Theorem & Posterior Updating": 1,
@@ -146,9 +146,17 @@
         {
           "role": "assistant",
           "content": "In the 52-card deck, $P(\\text{Queen}) = \\frac{4}{52}$ and $P(\\text{Heart}) = \\frac{13}{52}$ were not equal either, yet the events were independent. What are the actual two probabilities you need to compute and compare in the 51-card deck to determine whether \"Heart\" and \"Queen\" are independent?"
+        },
+        {
+          "role": "user",
+          "content": "New sample space is 51. One ace of spades is missing. Probability of getting a queen 4/51. Now. Probability of a heart given it is a queen is 1/4. Both are unequal so they're dependent. Had they been same we would say the event is independent"
+        },
+        {
+          "role": "assistant",
+          "content": "In the 52-card deck, $P(\\text{Queen}) = \\frac{4}{52}$ and $P(\\text{Heart} \\mid \\text{Queen}) = \\frac{1}{4}$ were unequal too, yet those events were independent. In the 51-card deck, what is the actual probability you need to compare $P(\\text{Heart} \\mid \\text{Queen}) = \\frac{1}{4}$ against to determine independence?"
         }
       ],
-      "updated_at": "2026-12-24T04:38:31.655600+00:00",
+      "updated_at": "2026-12-24T04:46:56.689274+00:00",
       "model": "gemini-4-hydrogen"
     }
   }
