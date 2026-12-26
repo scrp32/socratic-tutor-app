@@ -3,7 +3,7 @@
   "sessions": {
     "Probability & Bayes' Theorem": {
       "subskills": {
-        "Sample Spaces & Basic Probability": 3,
+        "Sample Spaces & Basic Probability": 2,
         "Conditional Probability & Independence": 1,
         "Law of Total Probability": 2,
         "Bayes' Theorem & Posterior Updating": 1,
@@ -182,9 +182,17 @@
         {
           "role": "assistant",
           "content": "Suppose you flip one fair coin, where $A$ is getting Heads and $B$ is getting Tails; what value does your formula $P(A \\cup B)/P(B)$ produce for $P(\\text{Heads} \\mid \\text{Tails})$?"
+        },
+        {
+          "role": "user",
+          "content": "Since the events are independent probability of heads given tails will be probability of heads i.e. 1/2"
+        },
+        {
+          "role": "assistant",
+          "content": "If you flip **one** coin and it lands on Tails, can that same single flip also be Heads\u2014and therefore what is the actual probability that this coin landed on Heads given that you see Tails?"
         }
       ],
-      "updated_at": "2026-12-26T13:44:30.074156+00:00",
+      "updated_at": "2026-12-26T13:46:32.339435+00:00",
       "model": "gemini-4-hydrogen"
     }
   }
