@@ -3,11 +3,11 @@
   "sessions": {
     "Probability & Bayes' Theorem": {
       "subskills": {
-        "Sample Spaces & Basic Probability": 2,
+        "Sample Spaces & Basic Probability": 3,
         "Conditional Probability & Independence": 1,
         "Law of Total Probability": 2,
         "Bayes' Theorem & Posterior Updating": 1,
-        "Base Rate Fallacy & Calibration": 1
+        "Base Rate Fallacy & Calibration": 2
       },
       "phase": "teaching",
       "messages": [
@@ -174,9 +174,17 @@
         {
           "role": "assistant",
           "content": "If $A$ and $B$ are mutually exclusive\u2014meaning they cannot happen at the same time\u2014what is $P(A \\mid B)$, the probability that $A$ occurs given that $B$ has already occurred?"
+        },
+        {
+          "role": "user",
+          "content": "P(A U B)/P(B)"
+        },
+        {
+          "role": "assistant",
+          "content": "Suppose you flip one fair coin, where $A$ is getting Heads and $B$ is getting Tails; what value does your formula $P(A \\cup B)/P(B)$ produce for $P(\\text{Heads} \\mid \\text{Tails})$?"
         }
       ],
-      "updated_at": "2026-12-26T13:41:26.768240+00:00",
+      "updated_at": "2026-12-26T13:44:30.074156+00:00",
       "model": "gemini-4-hydrogen"
     }
   }
