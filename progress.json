@@ -5,7 +5,7 @@
       "subskills": {
         "Sample Spaces & Basic Probability": 2,
         "Conditional Probability & Independence": 1,
-        "Law of Total Probability": 1,
+        "Law of Total Probability": 2,
         "Bayes' Theorem & Posterior Updating": 1,
         "Base Rate Fallacy & Calibration": 1
       },
@@ -166,9 +166,17 @@
         {
           "role": "assistant",
           "content": "Suppose two events $A$ and $B$ both have nonzero probability ($P(A) > 0$ and $P(B) > 0$), and they are mutually exclusive\u2014meaning they cannot occur at the same time. Are $A$ and $B$ independent, dependent, or is it impossible to tell without knowing their exact probabilities?"
+        },
+        {
+          "role": "user",
+          "content": "Impossible to tell without knowing their exact probabilities "
+        },
+        {
+          "role": "assistant",
+          "content": "If $A$ and $B$ are mutually exclusive\u2014meaning they cannot happen at the same time\u2014what is $P(A \\mid B)$, the probability that $A$ occurs given that $B$ has already occurred?"
         }
       ],
-      "updated_at": "2026-12-26T13:39:56.917004+00:00",
+      "updated_at": "2026-12-26T13:41:26.768240+00:00",
       "model": "gemini-4-hydrogen"
     }
   }
