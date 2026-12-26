@@ -5,9 +5,9 @@
       "subskills": {
         "Sample Spaces & Basic Probability": 2,
         "Conditional Probability & Independence": 1,
-        "Law of Total Probability": 1,
+        "Law of Total Probability": 2,
         "Bayes' Theorem & Posterior Updating": 1,
-        "Base Rate Fallacy & Calibration": 1
+        "Base Rate Fallacy & Calibration": 2
       },
       "phase": "teaching",
       "messages": [
@@ -202,9 +202,17 @@
         {
           "role": "assistant",
           "content": "Applying that same logic to any two mutually exclusive events $A$ and $B$ where $P(A) > 0$ and $P(B) > 0$: since $P(A \\mid B) = 0$, must $A$ and $B$ be independent or dependent, and why?"
+        },
+        {
+          "role": "user",
+          "content": "Dependent because event B eliminates the chances of event A. "
+        },
+        {
+          "role": "assistant",
+          "content": "Moving to Bayes' theorem: in your diagnostic answer for the rare disease test ($1/1000$ prevalence, $99\\%$ sensitivity, $5\\%$ false positive rate), you put $1/1000$ in the numerator. Using that same numerator, what probability of having the disease would your formula predict if the test's sensitivity were $0\\%$ (meaning it never produces a positive result for someone who actually has the disease)?"
         }
       ],
-      "updated_at": "2026-12-26T13:50:10.630650+00:00",
+      "updated_at": "2026-12-26T13:51:38.264916+00:00",
       "model": "gemini-4-hydrogen"
     }
   }
