@@ -5,9 +5,9 @@
       "subskills": {
         "Sample Spaces & Basic Probability": 2,
         "Conditional Probability & Independence": 1,
-        "Law of Total Probability": 2,
+        "Law of Total Probability": 1,
         "Bayes' Theorem & Posterior Updating": 1,
-        "Base Rate Fallacy & Calibration": 2
+        "Base Rate Fallacy & Calibration": 1
       },
       "phase": "teaching",
       "messages": [
@@ -190,9 +190,21 @@
         {
           "role": "assistant",
           "content": "If you flip **one** coin and it lands on Tails, can that same single flip also be Heads\u2014and therefore what is the actual probability that this coin landed on Heads given that you see Tails?"
+        },
+        {
+          "role": "user",
+          "content": "In a single flip it can either be heads or tails and if it is tails then the probability of heads in that same flip is 0."
+        },
+        {
+          "role": "user",
+          "content": "In a single flip it can either be heads or tails and if it is tails then the probability of heads in that same flip is 0."
+        },
+        {
+          "role": "assistant",
+          "content": "Applying that same logic to any two mutually exclusive events $A$ and $B$ where $P(A) > 0$ and $P(B) > 0$: since $P(A \\mid B) = 0$, must $A$ and $B$ be independent or dependent, and why?"
         }
       ],
-      "updated_at": "2026-12-26T13:46:32.339435+00:00",
+      "updated_at": "2026-12-26T13:50:10.630650+00:00",
       "model": "gemini-4-hydrogen"
     }
   }
