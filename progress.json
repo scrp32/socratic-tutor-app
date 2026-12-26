@@ -4,10 +4,10 @@
     "Probability & Bayes' Theorem": {
       "subskills": {
         "Sample Spaces & Basic Probability": 2,
-        "Conditional Probability & Independence": 1,
-        "Law of Total Probability": 2,
+        "Conditional Probability & Independence": 2,
+        "Law of Total Probability": 1,
         "Bayes' Theorem & Posterior Updating": 1,
-        "Base Rate Fallacy & Calibration": 2
+        "Base Rate Fallacy & Calibration": 1
       },
       "phase": "teaching",
       "messages": [
@@ -210,9 +210,21 @@
         {
           "role": "assistant",
           "content": "Moving to Bayes' theorem: in your diagnostic answer for the rare disease test ($1/1000$ prevalence, $99\\%$ sensitivity, $5\\%$ false positive rate), you put $1/1000$ in the numerator. Using that same numerator, what probability of having the disease would your formula predict if the test's sensitivity were $0\\%$ (meaning it never produces a positive result for someone who actually has the disease)?"
+        },
+        {
+          "role": "user",
+          "content": "(1/1000)/[(1/1000)0+(999/1000).05] = .00004995 this shows the probability of a person who has the disease and tests positive."
+        },
+        {
+          "role": "user",
+          "content": "(1/1000)/[(1/1000)0+(999/1000).05] = .00004995 this shows the probability of a person who has the disease and tests positive."
+        },
+        {
+          "role": "assistant",
+          "content": "If a test has $0\\%$ sensitivity\u2014meaning someone who has the disease can *never* test positive\u2014and a patient receives a positive test result, what must the true probability be that this patient has the disease, and why did your formula give a non-zero number instead?"
         }
       ],
-      "updated_at": "2026-12-26T13:51:38.264916+00:00",
+      "updated_at": "2026-12-26T14:38:09.321258+00:00",
       "model": "gemini-4-hydrogen"
     }
   }
